@@ -59,3 +59,5 @@ sudo git -C /var/www/kd2etu_ham_page pull
 ```
 
 No reload is needed; Apache serves the new files right away.
+
+To have the server pull on its own every few minutes (cron, flock and a small script that logs each run), see [deploy/AUTO_DEPLOY.md](deploy/AUTO_DEPLOY.md).
