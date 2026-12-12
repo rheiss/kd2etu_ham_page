@@ -5,15 +5,127 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KD2ETU · Amateur Radio</title>
   <meta name="description" content="KD2ETU amateur radio: APRS stations, LoRa, and projects.">
+  <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
 </head>
 <body>
 
-<header>
-  <div class="wrap">
+<!-- ================================================================
+     HERO: a shore scene drawn in SVG. The iGate antenna on the dune
+     sends a packet to a sailboat; a lighthouse stands on the far dune.
+     Colors come from style.css (classes only, no style="" attributes,
+     so a strict Content-Security-Policy can stay on). Light mode is
+     golden hour; dark mode is night with stars and the lighthouse beam.
+     ================================================================ -->
+<header class="hero">
+  <svg class="scene" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" class="sky-top"/>
+        <stop offset="1" class="sky-low"/>
+      </linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" class="sea-top"/>
+        <stop offset="1" class="sea-low"/>
+      </linearGradient>
+      <linearGradient id="beam" x1="1" y1="0" x2="0" y2="0">
+        <stop offset="0" class="beam-near"/>
+        <stop offset="1" class="beam-far"/>
+      </linearGradient>
+      <clipPath id="tower"><path d="M812 432 L822 268 L858 268 L868 432 Z"/></clipPath>
+    </defs>
+
+    <!-- sky, stars, sun or moon -->
+    <rect width="1200" height="600" fill="url(#sky)"/>
+    <g class="stars">
+      <circle cx="90" cy="60" r="1.6"/><circle cx="210" cy="130" r="1.2"/><circle cx="330" cy="48" r="1.8"/>
+      <circle cx="460" cy="110" r="1.2"/><circle cx="540" cy="40" r="1.5"/><circle cx="650" cy="150" r="1.1"/>
+      <circle cx="720" cy="70" r="1.7"/><circle cx="1030" cy="60" r="1.3"/><circle cx="1110" cy="140" r="1.6"/>
+      <circle cx="1170" cy="40" r="1.2"/><circle cx="600" cy="230" r="1.1"/><circle cx="160" cy="250" r="1.3"/>
+      <circle cx="1080" cy="250" r="1.1"/><circle cx="280" cy="200" r="1"/><circle cx="760" cy="200" r="1.2"/>
+    </g>
+    <circle class="orb-glow" cx="985" cy="170" r="88"/>
+    <circle class="orb" cx="985" cy="170" r="54"/>
+
+    <!-- lighthouse beam (shows at night) -->
+    <path class="beam" d="M840 250 L340 160 L340 300 Z" fill="url(#beam)"/>
+
+    <!-- far barrier island -->
+    <path class="far" d="M0 384 C120 372 210 376 300 380 C420 386 520 370 640 374 C760 378 860 368 1000 372 C1090 375 1150 370 1200 372 L1200 392 L0 392 Z"/>
+
+    <!-- sea -->
+    <rect y="384" width="1200" height="216" fill="url(#sea)"/>
+    <g class="glint">
+      <rect x="950" y="400" width="70" height="3" rx="1.5"/><rect x="935" y="414" width="100" height="3" rx="1.5"/>
+      <rect x="960" y="430" width="55" height="3" rx="1.5"/><rect x="945" y="448" width="85" height="3" rx="1.5"/>
+    </g>
+    <g class="waves">
+      <path d="M40 470 q30 -8 60 0 t60 0"/><path d="M470 455 q30 -8 60 0 t60 0"/>
+      <path d="M700 520 q30 -8 60 0 t60 0"/><path d="M200 540 q30 -8 60 0 t60 0"/>
+      <path d="M1000 500 q30 -8 60 0 t60 0"/><path d="M560 560 q30 -8 60 0 t60 0"/>
+    </g>
+
+    <!-- sailboat (light from the right: right faces lit) -->
+    <g class="boat">
+      <path class="boat-shadow" d="M574 470 L656 470 L640 476 L590 476 Z"/>
+      <path class="hull" d="M566 452 L664 452 L650 468 L580 468 Z"/>
+      <path class="hull-shade" d="M566 452 L600 452 L600 468 L580 468 Z"/>
+      <rect class="mast" x="612" y="352" width="3" height="100"/>
+      <path class="sail-main" d="M617 356 Q648 400 652 446 L617 446 Z"/>
+      <path class="sail-jib" d="M610 362 Q590 405 572 446 L610 446 Z"/>
+    </g>
+
+    <!-- far dune with the lighthouse -->
+    <path class="dune-far" d="M630 600 C670 520 740 446 860 428 C950 426 1060 436 1200 420 L1200 600 Z"/>
+    <path class="dune-far-shade" d="M630 600 C670 520 740 446 860 428 C790 450 730 500 700 600 Z"/>
+    <path class="cast-shadow" d="M812 432 L868 432 L780 452 L720 452 Z"/>
+    <g class="lighthouse">
+      <path class="tower" d="M812 432 L822 268 L858 268 L868 432 Z"/>
+      <g clip-path="url(#tower)">
+        <rect class="band" x="800" y="300" width="80" height="26"/>
+        <rect class="band" x="800" y="360" width="80" height="26"/>
+        <rect class="tower-shade" x="800" y="260" width="40" height="180"/>
+      </g>
+      <rect class="gallery" x="814" y="260" width="52" height="9" rx="2"/>
+      <rect class="lantern-frame" x="826" y="232" width="28" height="28"/>
+      <rect class="lantern" x="830" y="236" width="20" height="22"/>
+      <path class="dome" d="M822 233 Q840 206 858 233 Z"/>
+      <rect class="door" x="832" y="408" width="16" height="24" rx="8"/>
+    </g>
+
+    <!-- near dune with the iGate antenna -->
+    <path class="dune" d="M0 468 C110 448 250 430 380 430 C470 430 560 470 640 520 C700 560 720 600 720 600 L0 600 Z"/>
+    <path class="dune-shade" d="M0 468 C110 448 250 430 380 430 C280 446 150 476 0 520 Z"/>
+    <g class="grass">
+      <path d="M120 470 q4 -26 14 -40"/><path d="M128 470 q-2 -24 -12 -34"/><path d="M136 470 q6 -20 18 -28"/>
+      <path d="M470 452 q4 -26 14 -40"/><path d="M478 452 q-2 -24 -12 -34"/><path d="M486 452 q6 -20 18 -28"/>
+      <path d="M250 450 q3 -20 12 -30"/><path d="M257 450 q-3 -18 -11 -26"/>
+      <path d="M560 492 q4 -22 13 -34"/><path d="M567 492 q-2 -20 -11 -28"/>
+    </g>
+    <path class="cast-shadow" d="M378 432 L386 432 L300 458 L290 458 Z"/>
+    <g class="mast-group">
+      <path class="guy" d="M382 210 L310 440 M382 210 L455 440 M382 320 L335 440 M382 320 L430 440"/>
+      <path class="mast-lit" d="M378 432 L380 150 L384 150 L386 432 Z"/>
+      <path class="mast-shade" d="M378 432 L380 150 L382 150 L382 432 Z"/>
+      <rect class="whip" x="381" y="92" width="2" height="60" rx="1"/>
+      <rect class="box" x="388" y="300" width="26" height="34" rx="3"/>
+      <rect class="box-shade" x="388" y="300" width="9" height="34" rx="3"/>
+      <circle class="led" cx="406" cy="310" r="2.6"/>
+    </g>
+    <!-- radio waves from the antenna tip, and the packet's path to the boat -->
+    <g class="arcs">
+      <path class="arc a1" d="M352 72 A42 42 0 0 0 352 132 M412 72 A42 42 0 0 1 412 132"/>
+      <path class="arc a2" d="M330 56 A70 70 0 0 0 330 148 M434 56 A70 70 0 0 1 434 148"/>
+      <path class="arc a3" d="M308 40 A98 98 0 0 0 308 164 M456 40 A98 98 0 0 1 456 164"/>
+    </g>
+    <path class="packet" d="M384 96 Q520 140 612 350"/>
+    <circle class="packet-dot" cx="612" cy="352" r="4"/>
+  </svg>
+
+  <div class="hero-text">
     <h1 class="call">KD2ETU</h1>
-    <p class="tagline">Amateur radio · APRS · LoRa · New Jersey</p>
+    <p class="tagline">Amateur radio from New Jersey. APRS, LoRa and marine weather on the air.</p>
     <nav>
       <a href="#stations">Stations</a>
       <a href="#projects">Projects</a>
@@ -23,76 +135,78 @@
   </div>
 </header>
 
-<main class="wrap">
+<main>
 
   <!-- ================================================================
        STATIONS
        One <article class="station"> per SSID. To add one, copy a block
-       and change the callsign in its four links and its description.
+       and change the callsign in its links and its description.
        ================================================================ -->
-  <section id="stations">
-    <h2>APRS stations</h2>
-    <p class="lead">
-      Live positions and packets on aprs.fi.
-      <a class="button" href="https://aprs.fi/#!call=a%2FKD2ETU*">Map all KD2ETU stations</a>
-    </p>
+  <section id="stations" class="band paper">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>On the air</h2>
+        <a class="button" href="https://aprs.fi/#!call=a%2FKD2ETU*">Map all KD2ETU stations</a>
+      </div>
+      <p class="lead">Live positions and packets for each station, on aprs.fi.</p>
 
-    <div class="grid">
+      <div class="grid">
 
-      <article class="station">
-        <h3>KD2ETU-5 <span class="tag">Phone</span></h3>
-        <p>APRS from my phone.</p>
-        <p class="links">
-          <a href="https://aprs.fi/#!call=a%2FKD2ETU-5">Map</a>
-          <a href="https://aprs.fi/info/a/KD2ETU-5">Info</a>
-          <a href="https://aprs.fi/?c=raw&amp;call=KD2ETU-5">Raw packets</a>
-        </p>
-      </article>
+        <article class="station">
+          <h3>KD2ETU-5 <span class="tag">Phone</span></h3>
+          <p>APRS from my phone.</p>
+          <p class="links">
+            <a href="https://aprs.fi/#!call=a%2FKD2ETU-5">Map</a>
+            <a href="https://aprs.fi/info/a/KD2ETU-5">Info</a>
+            <a href="https://aprs.fi/?c=raw&amp;call=KD2ETU-5">Raw packets</a>
+          </p>
+        </article>
 
-      <article class="station">
-        <h3>KD2ETU-7 <span class="tag">Handheld</span></h3>
-        <p>Handheld radio.</p>
-        <p class="links">
-          <a href="https://aprs.fi/#!call=a%2FKD2ETU-7">Map</a>
-          <a href="https://aprs.fi/info/a/KD2ETU-7">Info</a>
-          <a href="https://aprs.fi/?c=raw&amp;call=KD2ETU-7">Raw packets</a>
-        </p>
-      </article>
+        <article class="station">
+          <h3>KD2ETU-7 <span class="tag">Handheld</span></h3>
+          <p>Handheld radio.</p>
+          <p class="links">
+            <a href="https://aprs.fi/#!call=a%2FKD2ETU-7">Map</a>
+            <a href="https://aprs.fi/info/a/KD2ETU-7">Info</a>
+            <a href="https://aprs.fi/?c=raw&amp;call=KD2ETU-7">Raw packets</a>
+          </p>
+        </article>
 
-      <article class="station">
-        <h3>KD2ETU-10 <span class="tag">iGate</span></h3>
-        <p>LoRa APRS iGate (CA2RXU firmware). Gates LoRa RF to APRS-IS and transmits bulletins.</p>
-        <p class="links">
-          <a href="https://aprs.fi/#!call=a%2FKD2ETU-10">Map</a>
-          <a href="https://aprs.fi/info/a/KD2ETU-10">Info</a>
-          <a href="https://aprs.fi/?c=raw&amp;call=KD2ETU-10">Raw packets</a>
-        </p>
-      </article>
+        <article class="station">
+          <h3>KD2ETU-10 <span class="tag">iGate</span></h3>
+          <p>LoRa APRS iGate (CA2RXU firmware). Gates LoRa RF to APRS-IS and transmits bulletins.</p>
+          <p class="links">
+            <a href="https://aprs.fi/#!call=a%2FKD2ETU-10">Map</a>
+            <a href="https://aprs.fi/info/a/KD2ETU-10">Info</a>
+            <a href="https://aprs.fi/?c=raw&amp;call=KD2ETU-10">Raw packets</a>
+          </p>
+        </article>
 
-      <article class="station">
-        <h3>KD2ETU-11 <span class="tag">Bulletins</span></h3>
-        <p>NWS marine forecast bulletins (BLN1MWX–BLN5MWX), NY Harbor to Cape May, over LoRa RF and APRS-IS.</p>
-        <p class="links">
-          <a href="https://aprs.fi/#!call=a%2FKD2ETU-11">Map</a>
-          <a href="https://aprs.fi/info/a/KD2ETU-11">Info</a>
-          <a href="https://aprs.fi/?c=raw&amp;call=KD2ETU-11">Raw packets</a>
-        </p>
-      </article>
+        <article class="station">
+          <h3>KD2ETU-11 <span class="tag">Bulletins</span></h3>
+          <p>NWS marine forecast bulletins (BLN1MWX–BLN5MWX), NY Harbor to Cape May, over LoRa RF and APRS-IS.</p>
+          <p class="links">
+            <a href="https://aprs.fi/#!call=a%2FKD2ETU-11">Map</a>
+            <a href="https://aprs.fi/info/a/KD2ETU-11">Info</a>
+            <a href="https://aprs.fi/?c=raw&amp;call=KD2ETU-11">Raw packets</a>
+          </p>
+        </article>
 
-      <article class="station">
-        <h3>KD2ETU-12 <span class="tag">Bot</span> <span class="tag soon">coming soon</span></h3>
-        <p>Marine forecast bot. Send it an APRS message and it replies with the NWS forecast:</p>
-        <ul class="commands">
-          <li><code>SANDY</code>, <code>NYH</code>, <code>MANASQ</code>, <code>AC</code>, <code>CAPEMAY</code>: that zone's hazards, wind and seas</li>
-          <li><code>SANDY 3</code>: adds the next periods</li>
-          <li><code>HAZ</code>: hazards for all zones · <code>HELP</code>: commands</li>
-        </ul>
-        <p class="links">
-          <a href="https://aprs.fi/info/a/KD2ETU-12">Info</a>
-          <a href="https://aprs.fi/?c=message&amp;call=KD2ETU-12">Messages</a>
-        </p>
-      </article>
+        <article class="station">
+          <h3>KD2ETU-12 <span class="tag">Bot</span> <span class="tag soon">coming soon</span></h3>
+          <p>Marine forecast bot. Send it an APRS message and it replies with the NWS forecast:</p>
+          <ul class="commands">
+            <li><code>SANDY</code>, <code>NYH</code>, <code>MANASQ</code>, <code>AC</code>, <code>CAPEMAY</code>: that zone's hazards, wind and seas</li>
+            <li><code>SANDY 3</code>: adds the next periods</li>
+            <li><code>HAZ</code>: hazards for all zones · <code>HELP</code>: commands</li>
+          </ul>
+          <p class="links">
+            <a href="https://aprs.fi/info/a/KD2ETU-12">Info</a>
+            <a href="https://aprs.fi/?c=message&amp;call=KD2ETU-12">Messages</a>
+          </p>
+        </article>
 
+      </div>
     </div>
   </section>
 
@@ -100,62 +214,68 @@
        PROJECTS
        One <article class="project"> per project.
        ================================================================ -->
-  <section id="projects">
-    <h2>Projects</h2>
+  <section id="projects" class="band sea">
+    <div class="wrap">
+      <h2>Projects</h2>
 
-    <article class="project">
-      <h3><a href="https://github.com/rheiss/aprs_nynj_marinewx">NY/NJ marine forecast relay</a></h3>
-      <p>
-        National Weather Service coastal marine forecasts for New York Harbor down to Cape May,
-        relayed three ways: short APRS bulletins over LoRa RF and APRS-IS through my iGate,
-        an APRS message bot that answers forecast questions, and Discord posts with marine and
-        beach hazards. Plain Python, no third-party packages.
-      </p>
-      <p class="meta">Python · APRS · LoRa · KISS · NWS API · Discord ·
-        <a href="https://github.com/rheiss/aprs_nynj_marinewx">GitHub</a></p>
-    </article>
+      <article class="project">
+        <h3><a href="https://github.com/rheiss/aprs_nynj_marinewx">NY/NJ marine forecast relay</a></h3>
+        <p>
+          National Weather Service coastal marine forecasts for New York Harbor down to Cape May,
+          relayed three ways: short APRS bulletins over LoRa RF and APRS-IS through my iGate,
+          an APRS message bot that answers forecast questions, and Discord posts with marine and
+          beach hazards. Plain Python, no third-party packages.
+        </p>
+        <p class="meta">Python · APRS · LoRa · KISS · NWS API · Discord ·
+          <a href="https://github.com/rheiss/aprs_nynj_marinewx">GitHub</a></p>
+      </article>
 
-    <!-- Copy this block for the next project:
-    <article class="project">
-      <h3><a href="https://github.com/rheiss/REPO">Project name</a></h3>
-      <p>What it does, in a sentence or two.</p>
-      <p class="meta">Tags · <a href="https://github.com/rheiss/REPO">GitHub</a></p>
-    </article>
-    -->
+      <!-- Copy this block for the next project:
+      <article class="project">
+        <h3><a href="https://github.com/rheiss/REPO">Project name</a></h3>
+        <p>What it does, in a sentence or two.</p>
+        <p class="meta">Tags · <a href="https://github.com/rheiss/REPO">GitHub</a></p>
+      </article>
+      -->
+    </div>
   </section>
 
-  <section id="links">
-    <h2>Links</h2>
-    <ul class="plain">
-      <li><a href="https://www.qrz.com/db/KD2ETU">KD2ETU on QRZ.com</a></li>
-      <li><a href="https://github.com/rheiss">GitHub</a></li>
-      <li><a href="https://aprs.fi/">aprs.fi</a>: live APRS map</li>
-      <li><a href="https://www.weather.gov/marine">weather.gov/marine</a>: official NWS marine forecasts</li>
-    </ul>
-  </section>
+  <section class="band sand">
+    <div class="wrap two">
 
-  <section id="hosting">
-    <h2>Run your own</h2>
-    <article class="project referral">
-      <p>
-        This site and the marine forecast relay run on a small Linode server.
-        If you want one for your own radio projects, new accounts get a
-        <strong>$100 credit</strong> through my referral link.
-      </p>
-      <p>
-        <a class="button" href="https://www.linode.com/lp/refer/?r=3994a73c80365154b06fadb56f565a5d2ff10964"
-           rel="sponsored noopener">Get $100 of Linode credit</a>
-      </p>
-      <p class="meta">
-        This is a referral link: Linode gives me account credit too if you sign up and stay.
-        Credit terms are Linode's and can change; see their page for the details.
-      </p>
-    </article>
+      <div id="links">
+        <h2>Links</h2>
+        <ul class="plain">
+          <li><a href="https://www.qrz.com/db/KD2ETU">KD2ETU on QRZ.com</a></li>
+          <li><a href="https://github.com/rheiss">GitHub</a></li>
+          <li><a href="https://aprs.fi/">aprs.fi</a>: live APRS map</li>
+          <li><a href="https://www.weather.gov/marine">weather.gov/marine</a>: official NWS marine forecasts</li>
+        </ul>
+      </div>
+
+      <div id="hosting">
+        <h2>Run your own</h2>
+        <p>
+          This site and the marine forecast relay run on a small Linode server.
+          If you want one for your own radio projects, new accounts get a
+          <strong>$100 credit</strong> through my referral link.
+        </p>
+        <p>
+          <a class="button solid" href="https://www.linode.com/lp/refer/?r=3994a73c80365154b06fadb56f565a5d2ff10964"
+             rel="sponsored noopener">Get $100 of Linode credit</a>
+        </p>
+        <p class="meta">
+          This is a referral link: Linode gives me account credit too if you sign up and stay.
+          Credit terms are Linode's and can change; see their page for the details.
+        </p>
+      </div>
+
+    </div>
   </section>
 
 </main>
 
-<footer>
+<footer class="band deep">
   <div class="wrap">73 de KD2ETU</div>
 </footer>
 

@@ -8,6 +8,7 @@ A personal amateur radio page: links to my APRS stations on aprs.fi, and my radi
 |------|------------|
 | `index.html` | the page |
 | `style.css` | the look; light and dark follow the visitor's system setting |
+| `fonts/` | Space Grotesk (headings), self-hosted, with its license (`OFL.txt`) |
 | `deploy/kd2etu.conf` | Apache virtual host for the Linode |
 
 ## Editing
@@ -16,6 +17,7 @@ Open `index.html` in a browser to preview; no server needed.
 
 - **Add a station:** copy one `<article class="station">` block in the Stations section and change the callsign in its links (`Map`, `Info`, `Raw packets`) and the description.
 - **Add a project:** copy the commented-out `<article class="project">` block at the end of the Projects section.
+- **The picture at the top** is an SVG drawing inside `index.html` (antenna, boat, lighthouse). Its colors live in `style.css` under the scene classes: golden hour in light mode, night in dark mode. Give its shapes a `class`, never a `style="..."` attribute, so a strict Content-Security-Policy keeps working.
 - **The bot goes live:** remove `<span class="tag soon">coming soon</span>` from KD2ETU-12.
 
 aprs.fi link formats, for any callsign-SSID:
