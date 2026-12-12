@@ -6,7 +6,7 @@
   <title>KD2ETU · Amateur Radio</title>
   <meta name="description" content="KD2ETU amateur radio: APRS stations, LoRa, and projects.">
   <link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
 </head>
 <body>
@@ -33,7 +33,7 @@
         <stop offset="0" class="beam-near"/>
         <stop offset="1" class="beam-far"/>
       </linearGradient>
-      <clipPath id="tower"><path d="M812 432 L822 268 L858 268 L868 432 Z"/></clipPath>
+      <clipPath id="tower"><path d="M816 436 L828 210 L852 210 L864 436 Z"/></clipPath>
     </defs>
 
     <!-- sky, stars, sun or moon -->
@@ -49,7 +49,7 @@
     <circle class="orb" cx="985" cy="170" r="54"/>
 
     <!-- lighthouse beam (shows at night) -->
-    <path class="beam" d="M840 250 L340 160 L340 300 Z" fill="url(#beam)"/>
+    <path class="beam" d="M840 186 L340 96 L340 236 Z" fill="url(#beam)"/>
 
     <!-- far barrier island -->
     <path class="far" d="M0 384 C120 372 210 376 300 380 C420 386 520 370 640 374 C760 378 860 368 1000 372 C1090 375 1150 370 1200 372 L1200 392 L0 392 Z"/>
@@ -79,19 +79,38 @@
     <!-- far dune with the lighthouse -->
     <path class="dune-far" d="M630 600 C670 520 740 446 860 428 C950 426 1060 436 1200 420 L1200 600 Z"/>
     <path class="dune-far-shade" d="M630 600 C670 520 740 446 860 428 C790 450 730 500 700 600 Z"/>
-    <path class="cast-shadow" d="M812 432 L868 432 L780 452 L720 452 Z"/>
+    <path class="cast-shadow" d="M800 446 L884 446 L790 462 L716 462 Z"/>
+    <!-- the lighthouse: tall tapered tower, white below and brick red
+         above, stone gallery and railing, black lantern room, on a seawall
+         with jetty rocks -->
     <g class="lighthouse">
-      <path class="tower" d="M812 432 L822 268 L858 268 L868 432 Z"/>
+      <path class="tower" d="M816 436 L828 210 L852 210 L864 436 Z"/>
       <g clip-path="url(#tower)">
-        <rect class="band" x="800" y="300" width="80" height="26"/>
-        <rect class="band" x="800" y="360" width="80" height="26"/>
-        <rect class="tower-shade" x="800" y="260" width="40" height="180"/>
+        <rect class="upper" x="800" y="200" width="80" height="128"/>
+        <rect class="tower-shade" x="800" y="200" width="38" height="240"/>
       </g>
-      <rect class="gallery" x="814" y="260" width="52" height="9" rx="2"/>
-      <rect class="lantern-frame" x="826" y="232" width="28" height="28"/>
-      <rect class="lantern" x="830" y="236" width="20" height="22"/>
-      <path class="dome" d="M822 233 Q840 206 858 233 Z"/>
-      <rect class="door" x="832" y="408" width="16" height="24" rx="8"/>
+      <rect class="window" x="843" y="352" width="4" height="7"/>
+      <path class="corbel" d="M828 211 L852 211 L859 202 L821 202 Z"/>
+      <rect class="deck" x="819" y="199" width="42" height="4" rx="1"/>
+      <path class="rail" d="M821 199 V191 M830 199 V191 M840 199 V191 M850 199 V191 M859 199 V191 M820 191 H860"/>
+      <rect class="lantern-frame" x="829" y="177" width="22" height="22"/>
+      <rect class="lantern" x="832" y="180" width="16" height="17"/>
+      <path class="mullion" d="M840 180 V197 M832 188 H848"/>
+      <path class="dome" d="M826 178 Q840 160 854 178 Z"/>
+      <rect class="dome" x="838" y="154" width="4" height="8" rx="1"/>
+      <path class="seawall" d="M798 434 L882 434 L884 448 L796 448 Z"/>
+      <path class="seawall-line" d="M798 438 H882 M798 443 H883"/>
+      <g class="rocks">
+        <path d="M780 456 q8 -12 22 -8 q8 2 10 10 Z"/>
+        <path d="M806 458 q6 -14 22 -10 q10 4 8 12 Z"/>
+        <path d="M834 458 q8 -12 24 -8 q8 4 6 10 Z"/>
+        <path d="M862 458 q6 -12 20 -10 q10 4 10 12 Z"/>
+        <path d="M886 458 q8 -10 18 -6 q6 4 4 8 Z"/>
+      </g>
+      <g class="rocks-shade">
+        <path d="M780 456 q4 -6 10 -6 L790 456 Z"/><path d="M806 458 q3 -8 10 -9 L816 458 Z"/>
+        <path d="M834 458 q4 -6 11 -7 L845 458 Z"/><path d="M862 458 q3 -6 9 -8 L871 458 Z"/>
+      </g>
     </g>
 
     <!-- near dune with the iGate antenna -->

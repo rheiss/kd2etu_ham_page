@@ -49,8 +49,12 @@
   --dune-far: #e2c896;
   --dune-far-shade: #cfae76;
   --cast: rgba(120, 80, 30, .16);
-  --tower: #f8f3ea;
-  --tower-band: #c2412e;
+  --tower: #f8f5ee;
+  --tower-red: #a9563f;
+  --stone: #c9c1b3;
+  --seawall: #9aa596;
+  --rock: #8d8880;
+  --rock-shade: #6f6a63;
   --tower-shade: rgba(60, 40, 20, .14);
   --iron: #39444c;
   --lantern: #ffe7a6;
@@ -105,7 +109,11 @@
     --dune-far-shade: #1e2733;
     --cast: rgba(0, 0, 0, .25);
     --tower: #c9d0d8;
-    --tower-band: #8a3a33;
+    --tower-red: #6e3c33;
+    --stone: #6f7680;
+    --seawall: #36404a;
+    --rock: #3e4652;
+    --rock-shade: #2c333d;
     --tower-shade: rgba(0, 0, 0, .3);
     --iron: #10171d;
     --lantern: #fff1b8;
@@ -184,9 +192,18 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.01
 .cast-shadow { fill: var(--cast); }
 
 .tower { fill: var(--tower); }
-.lighthouse .band { fill: var(--tower-band); }
+.upper { fill: var(--tower-red); }
+.window { fill: var(--iron); }
+.corbel { fill: var(--stone); }
+.deck { fill: var(--iron); }
+.rail { fill: none; stroke: var(--iron); stroke-width: 1.4; }
+.mullion { fill: none; stroke: var(--iron); stroke-width: 1; }
+.seawall { fill: var(--seawall); }
+.seawall-line { fill: none; stroke: rgba(0, 0, 0, .15); stroke-width: 1; }
+.rocks { fill: var(--rock); }
+.rocks-shade { fill: var(--rock-shade); }
 .tower-shade { fill: var(--tower-shade); }
-.gallery, .lantern-frame, .dome, .door { fill: var(--iron); }
+.lantern-frame, .dome { fill: var(--iron); }
 .lantern { fill: var(--lantern); }
 
 .grass path { fill: none; stroke: var(--grass); stroke-width: 2; stroke-linecap: round; }
