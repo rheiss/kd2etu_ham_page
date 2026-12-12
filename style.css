@@ -1,0 +1,97 @@
+/* KD2ETU ham page. Light and dark follow the visitor's system setting. */
+
+:root {
+  --bg: #f7f7f5;
+  --card: #ffffff;
+  --text: #1d1d1f;
+  --muted: #5f6368;
+  --line: #e3e3e0;
+  --accent: #0b6bcb;
+  --tag: #e8f0fb;
+  --soon: #fff1dc;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141517;
+    --card: #1d1f22;
+    --text: #e8e8e6;
+    --muted: #a0a4a8;
+    --line: #2e3135;
+    --accent: #6cb2ff;
+    --tag: #1f3350;
+    --soon: #4a3516;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+header { border-bottom: 1px solid var(--line); padding: 40px 0 16px; }
+.call { font-family: var(--mono); font-size: 2.6rem; letter-spacing: 0.04em; margin: 0; }
+.tagline { color: var(--muted); margin: 4px 0 16px; }
+nav a { margin-right: 18px; font-weight: 500; }
+
+section { padding: 36px 0 8px; }
+h2 { font-size: 1.3rem; margin: 0 0 12px; }
+h3 { font-size: 1.05rem; margin: 0 0 6px; }
+.lead { color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+.button {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  font-weight: 500;
+}
+.button:hover { background: var(--tag); text-decoration: none; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.station, .project {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.station h3 { font-family: var(--mono); }
+.station p { margin: 6px 0; }
+.project { margin-bottom: 14px; }
+.project p { margin: 6px 0; }
+
+.tag {
+  font-family: system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--tag);
+  border-radius: 999px;
+  padding: 2px 8px;
+  vertical-align: middle;
+}
+.tag.soon { background: var(--soon); }
+
+.links a { margin-right: 14px; font-size: 0.92rem; }
+.meta { color: var(--muted); font-size: 0.9rem; }
+
+.commands { margin: 6px 0; padding-left: 18px; font-size: 0.92rem; }
+code { font-family: var(--mono); font-size: 0.88em; background: var(--tag); padding: 1px 5px; border-radius: 4px; }
+
+ul.plain { padding-left: 18px; }
+
+footer { border-top: 1px solid var(--line); margin-top: 36px; padding: 20px 0 40px; color: var(--muted); font-family: var(--mono); }

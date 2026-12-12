@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KD2ETU · Amateur Radio</title>
+  <meta name="description" content="KD2ETU amateur radio: APRS stations, LoRa, and projects.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1 class="call">KD2ETU</h1>
+    <p class="tagline">Amateur radio · APRS · LoRa · New Jersey</p>
+    <nav>
+      <a href="#stations">Stations</a>
+      <a href="#projects">Projects</a>
+      <a href="#links">Links</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================================================================
+       STATIONS
+       One <article class="station"> per SSID. To add one, copy a block
+       and change the callsign in its four links and its description.
+       ================================================================ -->
+  <section id="stations">
+    <h2>APRS stations</h2>
+    <p class="lead">
+      Live positions and packets on aprs.fi.
+      <a class="button" href="https://aprs.fi/#!call=a%2FKD2ETU*">Map all KD2ETU stations</a>
+    </p>
+
+    <div class="grid">
+
+      <article class="station">
+        <h3>KD2ETU-5 <span class="tag">Phone</span></h3>
+        <p>APRS from my phone.</p>
+        <p class="links">
+          <a href="https://aprs.fi/#!call=a%2FKD2ETU-5">Map</a>
+          <a href="https://aprs.fi/info/a/KD2ETU-5">Info</a>
+          <a href="https://aprs.fi/?c=raw&amp;call=KD2ETU-5">Raw packets</a>
+        </p>
+      </article>
+
+      <article class="station">
+        <h3>KD2ETU-7 <span class="tag">Handheld</span></h3>
+        <p>Handheld radio.</p>
+        <p class="links">
+          <a href="https://aprs.fi/#!call=a%2FKD2ETU-7">Map</a>
+          <a href="https://aprs.fi/info/a/KD2ETU-7">Info</a>
+          <a href="https://aprs.fi/?c=raw&amp;call=KD2ETU-7">Raw packets</a>
+        </p>
+      </article>
+
+      <article class="station">
+        <h3>KD2ETU-10 <span class="tag">iGate</span></h3>
+        <p>LoRa APRS iGate (CA2RXU firmware). Gates LoRa RF to APRS-IS and transmits bulletins.</p>
+        <p class="links">
+          <a href="https://aprs.fi/#!call=a%2FKD2ETU-10">Map</a>
+          <a href="https://aprs.fi/info/a/KD2ETU-10">Info</a>
+          <a href="https://aprs.fi/?c=raw&amp;call=KD2ETU-10">Raw packets</a>
+        </p>
+      </article>
+
+      <article class="station">
+        <h3>KD2ETU-11 <span class="tag">Bulletins</span></h3>
+        <p>NWS marine forecast bulletins (BLN1MWX–BLN5MWX), NY Harbor to Cape May, over LoRa RF and APRS-IS.</p>
+        <p class="links">
+          <a href="https://aprs.fi/#!call=a%2FKD2ETU-11">Map</a>
+          <a href="https://aprs.fi/info/a/KD2ETU-11">Info</a>
+          <a href="https://aprs.fi/?c=raw&amp;call=KD2ETU-11">Raw packets</a>
+        </p>
+      </article>
+
+      <article class="station">
+        <h3>KD2ETU-12 <span class="tag">Bot</span> <span class="tag soon">coming soon</span></h3>
+        <p>Marine forecast bot. Send it an APRS message and it replies with the NWS forecast:</p>
+        <ul class="commands">
+          <li><code>SANDY</code>, <code>NYH</code>, <code>MANASQ</code>, <code>AC</code>, <code>CAPEMAY</code>: that zone's hazards, wind and seas</li>
+          <li><code>SANDY 3</code>: adds the next periods</li>
+          <li><code>HAZ</code>: hazards for all zones · <code>HELP</code>: commands</li>
+        </ul>
+        <p class="links">
+          <a href="https://aprs.fi/info/a/KD2ETU-12">Info</a>
+          <a href="https://aprs.fi/?c=message&amp;call=KD2ETU-12">Messages</a>
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================================================================
+       PROJECTS
+       One <article class="project"> per project.
+       ================================================================ -->
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <article class="project">
+      <h3><a href="https://github.com/rheiss/aprs_nynj_marinewx">NY/NJ marine forecast relay</a></h3>
+      <p>
+        National Weather Service coastal marine forecasts for New York Harbor down to Cape May,
+        relayed three ways: short APRS bulletins over LoRa RF and APRS-IS through my iGate,
+        an APRS message bot that answers forecast questions, and Discord posts with marine and
+        beach hazards. Plain Python, no third-party packages.
+      </p>
+      <p class="meta">Python · APRS · LoRa · KISS · NWS API · Discord ·
+        <a href="https://github.com/rheiss/aprs_nynj_marinewx">GitHub</a></p>
+    </article>
+
+    <!-- Copy this block for the next project:
+    <article class="project">
+      <h3><a href="https://github.com/rheiss/REPO">Project name</a></h3>
+      <p>What it does, in a sentence or two.</p>
+      <p class="meta">Tags · <a href="https://github.com/rheiss/REPO">GitHub</a></p>
+    </article>
+    -->
+  </section>
+
+  <section id="links">
+    <h2>Links</h2>
+    <ul class="plain">
+      <li><a href="https://www.qrz.com/db/KD2ETU">KD2ETU on QRZ.com</a></li>
+      <li><a href="https://github.com/rheiss">GitHub</a></li>
+      <li><a href="https://aprs.fi/">aprs.fi</a>: live APRS map</li>
+      <li><a href="https://www.weather.gov/marine">weather.gov/marine</a>: official NWS marine forecasts</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">73 de KD2ETU</div>
+</footer>
+
+</body>
+</html>
