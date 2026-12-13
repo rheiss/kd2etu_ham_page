@@ -115,6 +115,6 @@ Drop the `-q` to have git log "Already up to date." on every run instead.
 
 ## Notes
 
-- Browsers cache stylesheets. When you change a CSS file, add or bump a version on its link (`style.css?v=3`) so visitors get the new one.
+- Browsers cache stylesheets. When you change a CSS file, add or bump a version on its link (`style.css?v=3`) so visitors get the new one. Better still, have the web server send `Cache-Control: no-cache` for `.html` and `.css` files: browsers keep their copy but check with the server first, so a push shows up on the next page load.
 - If your web server serves the clone directly, hide `.git` and repo-only files like this `deploy/` folder from the web.
 - This pull only reads from GitHub. That's why it's safe on a public repo, unlike a GitHub Actions self-hosted runner, which can run code from other people's pull requests.
